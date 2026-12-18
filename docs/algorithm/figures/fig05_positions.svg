@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 385" width="900" height="385" font-family="Helvetica, Arial, sans-serif">
+<defs></defs>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M394.29,168.57 L394.04,161.10 L393.31,153.65 L392.09,146.28 L390.39,138.99 L388.22,131.84 L385.59,124.84 L382.50,118.02 L378.97,111.43 L375.03,105.08 L370.67,99.00 L365.92,93.22 L360.81,87.76 L355.35,82.65 L349.57,77.90 L343.49,73.55 L337.14,69.60 L330.55,66.07 L323.74,62.99 L316.74,60.35 L309.58,58.18 L302.30,56.48 L294.92,55.26 L287.47,54.53 L280.00,54.29 L272.53,54.53 L265.08,55.26 L257.70,56.48 L250.42,58.18 L243.26,60.35 L236.26,62.99 L229.45,66.07 L222.86,69.60 L216.51,73.55 L210.43,77.90 L204.65,82.65 L199.19,87.76 L194.08,93.22 L189.33,99.00 L184.97,105.08 L181.03,111.43 L177.50,118.02 L174.41,124.84 L171.78,131.84 L169.61,138.99 L167.91,146.28 L166.69,153.65 L165.96,161.10 L165.71,168.57 L165.96,176.05 L166.69,183.49 L167.91,190.87 L169.61,198.15 L171.78,205.31 L174.41,212.31 L177.50,219.12 L181.03,225.71 L184.97,232.07 L189.33,238.14 L194.08,243.93 L199.19,249.38 L204.65,254.50 L210.43,259.24 L216.51,263.60 L222.86,267.55 L229.45,271.07 L236.26,274.16 L243.26,276.79 L250.42,278.96 L257.70,280.66 L265.08,281.88 L272.53,282.61 L280.00,282.86 L287.47,282.61 L294.92,281.88 L302.30,280.66 L309.58,278.96 L316.74,276.79 L323.74,274.16 L330.55,271.07 L337.14,267.55 L343.49,263.60 L349.57,259.24 L355.35,254.50 L360.81,249.38 L365.92,243.93 L370.67,238.14 L375.03,232.07 L378.97,225.71 L382.50,219.12 L385.59,212.31 L388.22,205.31 L390.39,198.15 L392.09,190.87 L393.31,183.49 L394.04,176.05 Z " fill="#f6f8fa" fill-opacity="1.0" stroke="#59636e" stroke-width="1.2" fill-rule="evenodd" stroke-linejoin="round"/>
+<rect x="165.7" y="54.3" width="228.6" height="228.6" rx="0" fill="none" stroke="#d0d7de" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="184.8" y1="231.6" x2="184.8" y2="105.6" stroke="#cf222e" stroke-width="2"/>
+<text x="176.8" y="48.3" font-size="11" fill="#cf222e" text-anchor="start" font-weight="normal">A1</text>
+<line x1="222.9" y1="267.5" x2="222.9" y2="69.7" stroke="#cf222e" stroke-width="2"/>
+<text x="214.9" y="48.3" font-size="11" fill="#cf222e" text-anchor="start" font-weight="normal">A2</text>
+<line x1="261.0" y1="281.2" x2="261.0" y2="56.0" stroke="#cf222e" stroke-width="2"/>
+<text x="253.0" y="48.3" font-size="11" fill="#cf222e" text-anchor="start" font-weight="normal">A3</text>
+<line x1="299.0" y1="281.2" x2="299.0" y2="56.0" stroke="#cf222e" stroke-width="2"/>
+<text x="291.0" y="48.3" font-size="11" fill="#cf222e" text-anchor="start" font-weight="normal">A4</text>
+<line x1="337.1" y1="267.5" x2="337.1" y2="69.7" stroke="#cf222e" stroke-width="2"/>
+<text x="329.1" y="48.3" font-size="11" fill="#cf222e" text-anchor="start" font-weight="normal">A5</text>
+<line x1="375.2" y1="231.6" x2="375.2" y2="105.6" stroke="#cf222e" stroke-width="2"/>
+<text x="367.2" y="48.3" font-size="11" fill="#cf222e" text-anchor="start" font-weight="normal">A6</text>
+<line x1="217.0" y1="263.8" x2="343.0" y2="263.8" stroke="#0969da" stroke-width="2"/>
+<text x="143.7" y="267.8" font-size="11" fill="#0969da" text-anchor="start" font-weight="normal">B1</text>
+<line x1="181.2" y1="225.7" x2="378.8" y2="225.7" stroke="#0969da" stroke-width="2"/>
+<text x="143.7" y="229.7" font-size="11" fill="#0969da" text-anchor="start" font-weight="normal">B2</text>
+<line x1="167.4" y1="187.6" x2="392.6" y2="187.6" stroke="#0969da" stroke-width="2"/>
+<text x="143.7" y="191.6" font-size="11" fill="#0969da" text-anchor="start" font-weight="normal">B3</text>
+<line x1="167.4" y1="149.5" x2="392.6" y2="149.5" stroke="#0969da" stroke-width="2"/>
+<text x="143.7" y="153.5" font-size="11" fill="#0969da" text-anchor="start" font-weight="normal">B4</text>
+<line x1="181.2" y1="111.4" x2="378.8" y2="111.4" stroke="#0969da" stroke-width="2"/>
+<text x="143.7" y="115.4" font-size="11" fill="#0969da" text-anchor="start" font-weight="normal">B5</text>
+<line x1="217.0" y1="73.3" x2="343.0" y2="73.3" stroke="#0969da" stroke-width="2"/>
+<text x="143.7" y="77.3" font-size="11" fill="#0969da" text-anchor="start" font-weight="normal">B6</text>
+<line x1="165.7" y1="309.5" x2="184.8" y2="309.5" stroke="#bc4c00" stroke-width="1.2"/>
+<text x="171.2" y="323.5" font-size="12" fill="#bc4c00" text-anchor="start" font-weight="normal">m</text>
+<line x1="184.8" y1="309.5" x2="222.9" y2="309.5" stroke="#1f2328" stroke-width="1.2"/>
+<text x="200.8" y="323.5" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">s</text>
+<line x1="375.2" y1="309.5" x2="394.3" y2="309.5" stroke="#bc4c00" stroke-width="1.2"/>
+<text x="380.8" y="323.5" font-size="12" fill="#bc4c00" text-anchor="start" font-weight="normal">m</text>
+<line x1="165.7" y1="315.2" x2="165.7" y2="303.8" stroke="#1f2328" stroke-width="1"/>
+<line x1="184.8" y1="315.2" x2="184.8" y2="303.8" stroke="#1f2328" stroke-width="1"/>
+<line x1="222.9" y1="315.2" x2="222.9" y2="303.8" stroke="#1f2328" stroke-width="1"/>
+<line x1="375.2" y1="315.2" x2="375.2" y2="303.8" stroke="#1f2328" stroke-width="1"/>
+<line x1="394.3" y1="315.2" x2="394.3" y2="303.8" stroke="#1f2328" stroke-width="1"/>
+<text x="600.0" y="70.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">Span L = 120 mm, spacing s = 20 mm</text>
+<text x="600.0" y="100.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">n = floor(L / s) = 6 slices</text>
+<text x="600.0" y="130.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">first at lo + (L − (n−1)s)/2</text>
+<text x="600.0" y="152.0" font-size="13" fill="#59636e" text-anchor="start" font-weight="normal">   = −60 + 10 = −50</text>
+<text x="600.0" y="182.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="normal">so the margins m are equal (10 mm)</text>
+<text x="600.0" y="222.0" font-size="13" fill="#59636e" text-anchor="start" font-weight="normal">Above 150 slices, s is widened</text>
+<text x="600.0" y="242.0" font-size="13" fill="#59636e" text-anchor="start" font-weight="normal">to L/150 and a warning is given.</text>
+<text x="450.0" y="372.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal" font-style="italic">Figure 5. Interlocked slice planes on a Ø120 sphere, seen from above. Each line is drawn only where its section has material.</text>
+</svg>

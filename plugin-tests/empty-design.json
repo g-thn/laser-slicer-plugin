@@ -1,0 +1,8 @@
+{
+  "entry": "slice",
+  "params": {},
+  "expect": {
+    "error": "unsupported",
+    "message": "no bodies"
+  }
+}

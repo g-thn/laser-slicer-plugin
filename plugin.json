@@ -1,0 +1,494 @@
+{
+  "id": "laser-slicer",
+  "name": "Laser Slicer",
+  "version": "0.4.0",
+  "description": "Slices a body into flat parts for a laser cutter (interlocking, radial or stacked), with a live 3D preview. Run writes DXF sheets and, if asked, one STL per part for 3D printing.",
+  "min_host_version": "0.50.0",
+  "updates": {
+    "github": "OWNER/laser-slicer"
+  },
+  "capabilities": [
+    "commands@0.2"
+  ],
+  "runtime": {
+    "module": "laser-slicer.wasm",
+    "commands": [
+      "plugin.preview",
+      "document.inspect",
+      "model.mesh",
+      "browser.visibility",
+      "component.create",
+      "component.activate.parent",
+      "sketch.create",
+      "sketch.line",
+      "solid.extrude",
+      "view.fit"
+    ],
+    "permissions": {
+      "files": [
+        {
+          "name": "exports",
+          "read": false,
+          "write": true
+        }
+      ]
+    },
+    "entries": [
+      {
+        "name": "slice",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Laser slices",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Run",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "title": "Style",
+              "default": "interlocked",
+              "x-solidcraft-section": "Slicing",
+              "description": "Interlocked: two crossing rows of upright slices that slot together. Stacked: flat layers glued on top of each other. Radial: upright fins fanned around the up axis, slotted into horizontal rings.",
+              "oneOf": [
+                {
+                  "const": "interlocked",
+                  "title": "Interlocked slices (egg-crate)"
+                },
+                {
+                  "const": "stacked",
+                  "title": "Stacked layers"
+                },
+                {
+                  "const": "radial",
+                  "title": "Radial fins and rings"
+                }
+              ]
+            },
+            "up_axis": {
+              "type": "string",
+              "title": "Up axis",
+              "default": "Z",
+              "description": "The direction that points up when the sculpture stands. Radial fins turn around it; stacked layers are cut across it.",
+              "oneOf": [
+                {
+                  "const": "Z",
+                  "title": "Z up"
+                },
+                {
+                  "const": "Y",
+                  "title": "Y up"
+                },
+                {
+                  "const": "X",
+                  "title": "X up"
+                },
+                {
+                  "const": "angles",
+                  "title": "Tilted, by two angles"
+                },
+                {
+                  "const": "vector",
+                  "title": "Along a vector"
+                }
+              ]
+            },
+            "up_tilt": {
+              "type": "number",
+              "title": "Tilt from Z",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 180,
+              "unit": "°",
+              "x-solidcraft-visible-when": {
+                "field": "up_axis",
+                "eq": "angles"
+              },
+              "description": "How far the up direction leans away from +Z (0 = straight up, 90 = horizontal)."
+            },
+            "up_azimuth": {
+              "type": "number",
+              "title": "Tilt towards",
+              "default": 0,
+              "minimum": -360,
+              "maximum": 360,
+              "unit": "°",
+              "x-solidcraft-visible-when": {
+                "field": "up_axis",
+                "eq": "angles"
+              },
+              "description": "Which way it leans, seen from above: 0 = towards +X, 90 = towards +Y."
+            },
+            "up_x": {
+              "type": "number",
+              "title": "Up vector X",
+              "default": 0,
+              "x-solidcraft-visible-when": {
+                "field": "up_axis",
+                "eq": "vector"
+              }
+            },
+            "up_y": {
+              "type": "number",
+              "title": "Up vector Y",
+              "default": 0,
+              "x-solidcraft-visible-when": {
+                "field": "up_axis",
+                "eq": "vector"
+              }
+            },
+            "up_z": {
+              "type": "number",
+              "title": "Up vector Z",
+              "default": 1,
+              "x-solidcraft-visible-when": {
+                "field": "up_axis",
+                "eq": "vector"
+              },
+              "description": "Any length; only the direction counts."
+            },
+            "grid_angle": {
+              "type": "number",
+              "title": "Grid rotation",
+              "default": 0,
+              "minimum": -360,
+              "maximum": 360,
+              "unit": "°",
+              "x-solidcraft-visible-when": {
+                "field": "mode",
+                "in": [
+                  "interlocked",
+                  "radial"
+                ]
+              },
+              "description": "Turns the slicing grid around the up direction: the A and B rows (interlocked), or where the first fin points (radial)."
+            },
+            "body": {
+              "type": "string",
+              "title": "Bodies",
+              "default": "",
+              "description": "Body names, comma-separated. Leave empty to slice every shown body."
+            },
+            "scale": {
+              "type": "number",
+              "title": "Scale",
+              "default": 1.0,
+              "exclusiveMinimum": 0,
+              "description": "Scale the model before slicing (1 = actual size)."
+            },
+            "spacing_x": {
+              "type": "number",
+              "title": "Spacing across X (A slices)",
+              "default": 20,
+              "minimum": 1,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "mode",
+                "eq": "interlocked"
+              }
+            },
+            "spacing_y": {
+              "type": "number",
+              "title": "Spacing across Y (B slices)",
+              "default": 20,
+              "minimum": 1,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "mode",
+                "eq": "interlocked"
+              }
+            },
+            "radial_count": {
+              "type": "integer",
+              "title": "Fins around the axis",
+              "default": 12,
+              "minimum": 3,
+              "maximum": 180,
+              "x-solidcraft-visible-when": {
+                "field": "mode",
+                "eq": "radial"
+              }
+            },
+            "ring_spacing": {
+              "type": "number",
+              "title": "Distance between rings",
+              "default": 30,
+              "minimum": 1,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "mode",
+                "eq": "radial"
+              }
+            },
+            "hub_radius": {
+              "type": "number",
+              "title": "Fins start from the axis at (0 = auto)",
+              "default": 0,
+              "minimum": 0,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "mode",
+                "eq": "radial"
+              },
+              "description": "Fins stop short of the axis so they don't collide. Auto is the closest they can come without touching."
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Material thickness",
+              "default": 3,
+              "exclusiveMinimum": 0,
+              "unit": "mm",
+              "x-solidcraft-section": "Material and laser",
+              "description": "Measure your sheet: plywood and MDF are often thinner or thicker than sold."
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Slot clearance",
+              "default": 0.05,
+              "minimum": -1,
+              "maximum": 2,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "mode",
+                "in": [
+                  "interlocked",
+                  "radial"
+                ]
+              },
+              "description": "Added to the slot width. More = looser fit."
+            },
+            "kerf": {
+              "type": "number",
+              "title": "Laser kerf",
+              "default": 0.1,
+              "minimum": 0,
+              "maximum": 2,
+              "unit": "mm",
+              "description": "Width of material the beam burns away. Slots and dowel holes are drawn this much narrower."
+            },
+            "dowel_diameter": {
+              "type": "number",
+              "title": "Dowel holes (0 = none)",
+              "default": 0,
+              "minimum": 0,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "mode",
+                "eq": "stacked"
+              }
+            },
+            "layer_guides": {
+              "type": "boolean",
+              "title": "Engrave where the next layer sits",
+              "default": true,
+              "x-solidcraft-visible-when": {
+                "field": "mode",
+                "eq": "stacked"
+              }
+            },
+            "layout_sheets": {
+              "type": "boolean",
+              "title": "Lay out the parts on sheets",
+              "default": true,
+              "x-solidcraft-section": "Sheets and labels",
+              "description": "On: parts are packed onto sheets of the size below, one DXF per sheet. Off: one DXF per part, named after it, to nest in your laser software."
+            },
+            "sheet_size": {
+              "type": "string",
+              "title": "Sheet size",
+              "default": "A3",
+              "oneOf": [
+                {
+                  "const": "A0",
+                  "title": "A0  (1189 × 841 mm)"
+                },
+                {
+                  "const": "A1",
+                  "title": "A1  (841 × 594 mm)"
+                },
+                {
+                  "const": "A2",
+                  "title": "A2  (594 × 420 mm)"
+                },
+                {
+                  "const": "A3",
+                  "title": "A3  (420 × 297 mm)"
+                },
+                {
+                  "const": "A4",
+                  "title": "A4  (297 × 210 mm)"
+                },
+                {
+                  "const": "A5",
+                  "title": "A5  (210 × 148 mm)"
+                },
+                {
+                  "const": "A6",
+                  "title": "A6  (148 × 105 mm)"
+                },
+                {
+                  "const": "A7",
+                  "title": "A7  (105 × 74 mm)"
+                },
+                {
+                  "const": "A8",
+                  "title": "A8  (74 × 52 mm)"
+                },
+                {
+                  "const": "A9",
+                  "title": "A9  (52 × 37 mm)"
+                },
+                {
+                  "const": "A10",
+                  "title": "A10  (37 × 26 mm)"
+                },
+                {
+                  "const": "custom",
+                  "title": "Custom size…"
+                }
+              ],
+              "x-solidcraft-enabled-when": {
+                "field": "layout_sheets",
+                "eq": true
+              }
+            },
+            "sheet_width": {
+              "type": "number",
+              "title": "Custom sheet width",
+              "default": 600,
+              "minimum": 10,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "sheet_size",
+                "eq": "custom"
+              }
+            },
+            "sheet_height": {
+              "type": "number",
+              "title": "Custom sheet height",
+              "default": 400,
+              "minimum": 10,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "sheet_size",
+                "eq": "custom"
+              }
+            },
+            "margin": {
+              "type": "number",
+              "title": "Sheet margin",
+              "default": 5,
+              "minimum": 0,
+              "unit": "mm"
+            },
+            "gap": {
+              "type": "number",
+              "title": "Gap between parts",
+              "default": 3,
+              "minimum": 0,
+              "unit": "mm",
+              "x-solidcraft-enabled-when": {
+                "field": "layout_sheets",
+                "eq": true
+              }
+            },
+            "sheet_outline": {
+              "type": "boolean",
+              "title": "Draw the sheet outline (on a no-cut layer)",
+              "default": false
+            },
+            "labels": {
+              "type": "boolean",
+              "title": "Engrave part names",
+              "default": true
+            },
+            "label_height": {
+              "type": "number",
+              "title": "Label height",
+              "default": 5,
+              "minimum": 2,
+              "unit": "mm",
+              "x-solidcraft-enabled-when": {
+                "field": "labels",
+                "eq": true
+              }
+            },
+            "write_dxf": {
+              "type": "boolean",
+              "title": "Write the DXF sheets",
+              "default": true,
+              "x-solidcraft-section": "Output",
+              "description": "Run writes one DXF per sheet, all sheets in one DXF, the assembly guide and README.txt into the folder you approved when installing."
+            },
+            "folder": {
+              "type": "string",
+              "title": "Folder",
+              "default": "laser-slices",
+              "description": "Inside the approved folder. Use / for a folder in a folder. Files of the same name are replaced.",
+              "x-solidcraft-enabled-when": {
+                "field": "write_dxf",
+                "eq": true
+              }
+            },
+            "write_stl": {
+              "type": "boolean",
+              "title": "Write an STL per part",
+              "default": false,
+              "description": "For 3D printing: each part flat on the bed, as thick as the material, named after its label (A3-1.stl). Slots are thickness + clearance wide (no kerf)."
+            },
+            "stl_folder": {
+              "type": "string",
+              "title": "STL folder",
+              "default": "",
+              "description": "Inside the approved folder. Empty: a folder named stl inside the Folder above.",
+              "x-solidcraft-enabled-when": {
+                "field": "write_stl",
+                "eq": true
+              }
+            },
+            "keep_plates": {
+              "type": "boolean",
+              "title": "Keep the plates in the design",
+              "default": true,
+              "description": "Run also adds the plates as bodies in a new part, Laser slices. One Undo removes them."
+            },
+            "hide_original": {
+              "type": "boolean",
+              "title": "Hide the sliced bodies",
+              "default": true,
+              "description": "The plates stand inside the body, so it is hidden to show them. Clear this to see both."
+            },
+            "min_part_area": {
+              "type": "number",
+              "title": "Drop parts smaller than (mm²)",
+              "default": 4,
+              "minimum": 0,
+              "x-solidcraft-section": "Advanced"
+            },
+            "mesh_tolerance": {
+              "type": "number",
+              "title": "Mesh tolerance",
+              "default": 0.05,
+              "exclusiveMinimum": 0,
+              "unit": "mm",
+              "description": "How closely curves are followed. Large curved bodies are meshed more coarsely to stay inside SolidCraft's mesh limit."
+            }
+          }
+        },
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Laser slices"
+          }
+        ]
+      }
+    ],
+    "limits": {
+      "fuel": 100000000000,
+      "memory_mib": 128,
+      "deadline_ms": 30000,
+      "host_calls": 256
+    }
+  }
+}

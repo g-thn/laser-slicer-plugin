@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 378" width="900" height="378" font-family="Helvetica, Arial, sans-serif">
+<defs></defs>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M202.44,274.63 L287.32,260.49 L343.90,62.44 Z " fill="#f6f8fa" fill-opacity="1.0" stroke="#8c959f" stroke-width="1" fill-rule="evenodd" stroke-linejoin="round"/>
+<path d="M287.32,260.49 L450.00,253.41 L343.90,62.44 Z " fill="#f6f8fa" fill-opacity="1.0" stroke="#8c959f" stroke-width="1" fill-rule="evenodd" stroke-linejoin="round"/>
+<path d="M343.90,62.44 L450.00,253.41 L556.10,55.37 Z " fill="#f6f8fa" fill-opacity="1.0" stroke="#8c959f" stroke-width="1" fill-rule="evenodd" stroke-linejoin="round"/>
+<path d="M450.00,253.41 L683.41,260.49 L556.10,55.37 Z " fill="#f6f8fa" fill-opacity="1.0" stroke="#8c959f" stroke-width="1" fill-rule="evenodd" stroke-linejoin="round"/>
+<line x1="181.2" y1="175.6" x2="718.8" y2="175.6" stroke="#0969da" stroke-width="2"/>
+<text x="181.2" y="167.6" font-size="12" fill="#0969da" text-anchor="start" font-weight="normal">plane  e·p = c</text>
+<circle cx="202.4" cy="274.6" r="5.0" fill="#1f2328" stroke="none" stroke-width="1"/>
+<text x="210.4" y="290.6" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">v0</text>
+<circle cx="343.9" cy="62.4" r="5.0" fill="#cf222e" stroke="none" stroke-width="1"/>
+<text x="351.9" y="56.4" font-size="12" fill="#cf222e" text-anchor="start" font-weight="normal">v1</text>
+<circle cx="450.0" cy="253.4" r="5.0" fill="#1f2328" stroke="none" stroke-width="1"/>
+<text x="458.0" y="269.4" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">v2</text>
+<circle cx="556.1" cy="55.4" r="5.0" fill="#cf222e" stroke="none" stroke-width="1"/>
+<text x="564.1" y="49.4" font-size="12" fill="#cf222e" text-anchor="start" font-weight="normal">v3</text>
+<circle cx="683.4" cy="260.5" r="5.0" fill="#1f2328" stroke="none" stroke-width="1"/>
+<text x="691.4" y="276.5" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">v4</text>
+<circle cx="287.3" cy="260.5" r="5.0" fill="#1f2328" stroke="none" stroke-width="1"/>
+<text x="295.3" y="276.5" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">v5</text>
+<line x1="311.6" y1="175.6" x2="268.5" y2="175.6" stroke="#bc4c00" stroke-width="3.5"/>
+<line x1="406.8" y1="175.6" x2="311.6" y2="175.6" stroke="#bc4c00" stroke-width="3.5"/>
+<line x1="406.8" y1="175.6" x2="491.7" y2="175.6" stroke="#bc4c00" stroke-width="3.5"/>
+<line x1="630.7" y1="175.6" x2="491.7" y2="175.6" stroke="#bc4c00" stroke-width="3.5"/>
+<circle cx="268.5" cy="175.6" r="5.0" fill="white" stroke="#bc4c00" stroke-width="2"/>
+<text x="254.5" y="165.6" font-size="11" fill="#bc4c00" text-anchor="start" font-weight="normal">(0,1)</text>
+<circle cx="311.6" cy="175.6" r="5.0" fill="white" stroke="#bc4c00" stroke-width="2"/>
+<text x="297.6" y="165.6" font-size="11" fill="#bc4c00" text-anchor="start" font-weight="normal">(1,5)</text>
+<circle cx="406.8" cy="175.6" r="5.0" fill="white" stroke="#bc4c00" stroke-width="2"/>
+<text x="392.8" y="165.6" font-size="11" fill="#bc4c00" text-anchor="start" font-weight="normal">(1,2)</text>
+<circle cx="491.7" cy="175.6" r="5.0" fill="white" stroke="#bc4c00" stroke-width="2"/>
+<text x="477.7" y="165.6" font-size="11" fill="#bc4c00" text-anchor="start" font-weight="normal">(2,3)</text>
+<circle cx="630.7" cy="175.6" r="5.0" fill="white" stroke="#bc4c00" stroke-width="2"/>
+<text x="616.7" y="165.6" font-size="11" fill="#bc4c00" text-anchor="start" font-weight="normal">(3,4)</text>
+<circle cx="36.0" cy="314.0" r="5.0" fill="#cf222e" stroke="none" stroke-width="1"/>
+<text x="48.0" y="318.0" font-size="12" fill="#cf222e" text-anchor="start" font-weight="normal">above or on the plane (e·p − c ≥ 0)</text>
+<circle cx="336.0" cy="314.0" r="5.0" fill="#1f2328" stroke="none" stroke-width="1"/>
+<text x="348.0" y="318.0" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">below</text>
+<circle cx="436.0" cy="314.0" r="5.0" fill="white" stroke="#bc4c00" stroke-width="2"/>
+<text x="448.0" y="318.0" font-size="12" fill="#bc4c00" text-anchor="start" font-weight="normal">crossing point, named by its edge (i, j), i &lt; j</text>
+<text x="450.0" y="348.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal" font-style="italic">Figure 3. Each triangle with vertices on both sides gives one segment between two edge points.</text>
+<text x="450.0" y="364.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal" font-style="italic">Neighbouring triangles name the shared point the same way, so the segments chain into closed loops.</text>
+</svg>

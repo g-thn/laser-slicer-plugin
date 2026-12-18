@@ -1,0 +1,30 @@
+[package]
+name = "laser-slicer"
+version = "0.4.0"
+edition = "2024"
+description = "SolidCraft plugin: slices a body into laser-cut DXF parts and 3D-printable STL parts."
+license = "MIT"
+repository = "https://github.com/OWNER/laser-slicer"
+
+# A crate of its own, not part of any workspace around it.
+[workspace]
+
+[dependencies]
+serde_json = "1"
+wit-bindgen = "0.63"
+# No default features: the multithreading feature pulls in rayon, which wasm32-unknown-unknown lacks.
+geo = { version = "0.34", default-features = false, features = ["earcut"] }
+
+[features]
+# The SolidCraft side (command-plugin world) is built for wasm32 always; this feature also
+# builds it natively, to type-check it with `cargo check --features plugin`.
+plugin = []
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+codegen-units = 1

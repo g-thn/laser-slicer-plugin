@@ -1,0 +1,141 @@
+# Every push and pull request: native tests, then the plugin is built and checked and tested by
+# SolidCraft's own solidcraft-cli. A pushed tag such as v0.5.0 also publishes a GitHub release with
+# dist/laser-slicer.zip, which "Install from URL" installs and SolidCraft offers as an update.
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # The SolidCraft release whose solidcraft-cli checks and tests the plugin. Keep it at or above
+  # plugin.json's min_host_version.
+  SOLIDCRAFT_VERSION: "0.67.1"
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      # rustup reads rust-toolchain.toml and installs the toolchain and the WebAssembly target.
+      - run: rustup toolchain install
+
+      # The rules workshop.solidcraft.io checks, so a mistake shows here and not after release.
+      - name: Check solidcraft-workshop.json
+        run: |
+          f=solidcraft-workshop.json
+          jq -e '.schema == 1 and .kind == "plugin"' $f >/dev/null || { echo "::error::$f: schema must be 1 and kind plugin"; exit 1; }
+          jq -e --slurpfile p plugin.json '.id == $p[0].id and .version == $p[0].version and .min_app_version == $p[0].min_host_version' $f >/dev/null \
+            || { echo "::error::$f: id, version and min_app_version must equal plugin.json's id, version and min_host_version"; exit 1; }
+          jq -e '(.summary | length) >= 4 and (.summary | length) <= 160 and (.tags | length) <= 10 and all(.tags[]; test("^[a-z0-9-]{1,30}$"))' $f >/dev/null \
+            || { echo "::error::$f: summary must be 4 to 160 characters, and at most 10 tags of lowercase letters, digits and dashes"; exit 1; }
+          jq -e '[.files[] | select(.role == "package")] | length == 1' $f >/dev/null || { echo "::error::$f: exactly one package file"; exit 1; }
+          for path in $(jq -r '.files[] | select(.path) | .path' $f); do
+            [ -f "$path" ] || { echo "::error::$f names $path, which is not in the repository"; exit 1; }
+          done
+
+      - name: Native tests (the slicing engine)
+        run: cargo test --release
+
+      - name: Type-check the SolidCraft side natively
+        run: cargo check --features plugin
+
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-tools@1.263.0
+
+      - name: Build the plugin
+        run: scripts/build.sh
+
+      - name: Cache solidcraft-cli
+        id: cli
+        uses: actions/cache@v4
+        with:
+          path: solidcraft-cli
+          key: solidcraft-cli-${{ env.SOLIDCRAFT_VERSION }}-linux-x86_64
+
+      - name: Get solidcraft-cli
+        if: steps.cli.outputs.cache-hit != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          name="solidcraft-cli-$SOLIDCRAFT_VERSION-linux-x86_64"
+          gh release download "v$SOLIDCRAFT_VERSION" --repo tangency-labs/solidcraft --pattern "$name.tar.gz"
+          tar -xzf "$name.tar.gz" --strip-components=1 "$name/solidcraft-cli"
+          rm "$name.tar.gz"
+
+      - name: Check the package
+        run: ./solidcraft-cli plugin check "dist/$PLUGIN_ID"
+
+      # Runs every case in plugin-tests/ (copied into the package's tests/).
+      - name: Test the package
+        run: ./solidcraft-cli plugin test "dist/$PLUGIN_ID" --require-cases
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: dist/${{ env.PLUGIN_ID }}.zip
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: package
+          path: dist
+
+      # SolidCraft offers a release as an update only when its tag is the plugin's version and it
+      # comes from the repository plugin.json names, so a mismatch stops here instead.
+      - name: Check the tag, plugin.json, Cargo.toml and solidcraft-workshop.json agree
+        run: |
+          id=$(jq -r .id plugin.json)
+          version=$(jq -r .version plugin.json)
+          repo=$(jq -r '.updates.github // empty' plugin.json)
+          crate=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          workshop=$(jq -r .version solidcraft-workshop.json)
+          # The Workshop lists a release only when solidcraft-workshop.json on main already says
+          # its version, and the asset it names must be the one published here.
+          if [ "$workshop" != "$version" ]; then
+            echo "::error::solidcraft-workshop.json's version is $workshop but plugin.json's is $version: make them the same."
+            exit 1
+          fi
+          if [ "$(jq -r '.files[] | select(.role == "package") | .asset' solidcraft-workshop.json)" != "$id.zip" ]; then
+            echo "::error::solidcraft-workshop.json's package asset must be $id.zip, the file this release attaches."
+            exit 1
+          fi
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::The tag is $GITHUB_REF_NAME but plugin.json's version is $version: tag v$version instead."
+            exit 1
+          fi
+          if [ "$crate" != "$version" ]; then
+            echo "::error::Cargo.toml's version is $crate but plugin.json's is $version: make them the same."
+            exit 1
+          fi
+          if [ "$repo" != "$GITHUB_REPOSITORY" ]; then
+            echo "::error::plugin.json's updates.github is '$repo'; set it to $GITHUB_REPOSITORY so SolidCraft finds this release."
+            exit 1
+          fi
+          if [ ! -f "dist/$id.zip" ]; then
+            echo "::error::dist/$id.zip was not built."
+            exit 1
+          fi
+          echo "PLUGIN_ID=$id" >> "$GITHUB_ENV"
+
+      # One .zip asset only: "Install from URL" refuses a release with two plugin zips.
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "dist/$PLUGIN_ID.zip" --verify-tag --title "Laser Slicer $GITHUB_REF_NAME" --notes-file CHANGELOG.md

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 375" width="860" height="375" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ar0969da" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0969da"/></marker><marker id="ar1a7f37" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a7f37"/></marker><marker id="arcf222e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cf222e"/></marker><marker id="ard0d7de" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d0d7de"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<line x1="190.0" y1="245.0" x2="298.0" y2="245.0" stroke="#d0d7de" stroke-width="2.2" marker-end="url(#ard0d7de)"/>
+<text x="304.0" y="241.0" font-size="14" fill="#d0d7de" text-anchor="start" font-weight="bold">X</text>
+<line x1="190.0" y1="245.0" x2="141.4" y2="212.6" stroke="#d0d7de" stroke-width="2.2" marker-end="url(#ard0d7de)"/>
+<text x="147.4" y="208.6" font-size="14" fill="#d0d7de" text-anchor="start" font-weight="bold">Y</text>
+<line x1="190.0" y1="245.0" x2="190.0" y2="137.0" stroke="#d0d7de" stroke-width="2.2" marker-end="url(#ard0d7de)"/>
+<text x="196.0" y="133.0" font-size="14" fill="#d0d7de" text-anchor="start" font-weight="bold">Z</text>
+<line x1="190.0" y1="245.0" x2="234.1" y2="136.4" stroke="#cf222e" stroke-width="2.2" marker-end="url(#arcf222e)"/>
+<text x="240.1" y="132.4" font-size="14" fill="#cf222e" text-anchor="start" font-weight="bold">e3 (up)</text>
+<polyline points="190.0,191.0 191.1,190.8 192.1,190.6 193.2,190.5 194.2,190.4 195.3,190.4 196.3,190.4 197.3,190.5 198.4,190.6 199.4,190.8 200.4,191.1 201.4,191.3 202.4,191.7 203.4,192.1 204.4,192.5 205.3,193.0 206.3,193.5 207.2,194.1 208.1,194.7 209.0,195.4 209.9,196.1" fill="none" stroke="#cf222e" stroke-width="1"/>
+<text x="204.4" y="185.1" font-size="12" fill="#cf222e" text-anchor="start" font-weight="normal">tilt</text>
+<polyline points="232.0,245.0 231.5,244.7 231.0,244.3 230.4,244.0 229.8,243.7 229.2,243.4 228.5,243.0 227.9,242.7 227.2,242.4 226.4,242.1 225.7,241.7 224.9,241.4 224.1,241.1 223.3,240.8 222.4,240.5 221.6,240.2 220.7,239.9 219.8,239.6 218.8,239.3 217.9,239.0 216.9,238.7" fill="none" stroke="#bc4c00" stroke-width="1"/>
+<text x="226.1" y="257.1" font-size="12" fill="#bc4c00" text-anchor="start" font-weight="normal">towards</text>
+<line x1="190.0" y1="245.0" x2="234.1" y2="234.7" stroke="#bc4c00" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="234.1" y1="234.7" x2="234.1" y2="136.4" stroke="#59636e" stroke-width="0.8" stroke-dasharray="2 3"/>
+<text x="190.0" y="340.0" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Up direction from two angles</text>
+<circle cx="620" cy="190" r="120" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="736.0" y="302.0" font-size="11" fill="#59636e" text-anchor="end" font-weight="normal">plane perpendicular to e3</text>
+<line x1="620.0" y1="190.0" x2="728.0" y2="190.0" stroke="#afb8c1" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="620.0" y1="190.0" x2="620.0" y2="82.0" stroke="#afb8c1" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="730.4" y="206.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="normal">r</text>
+<line x1="620.0" y1="190.0" x2="723.3" y2="141.8" stroke="#0969da" stroke-width="2.2" marker-end="url(#ar0969da)"/>
+<line x1="620.0" y1="190.0" x2="571.8" y2="86.7" stroke="#1a7f37" stroke-width="2.2" marker-end="url(#ar1a7f37)"/>
+<text x="730.6" y="140.3" font-size="14" fill="#0969da" text-anchor="start" font-weight="bold">e1</text>
+<text x="548.3" y="79.4" font-size="14" fill="#1a7f37" text-anchor="start" font-weight="bold">e2</text>
+<polyline points="674.0,190.0 674.0,188.5 673.9,187.1 673.8,185.6 673.7,184.1 673.5,182.7 673.3,181.2 673.0,179.8 672.7,178.3 672.4,176.9 672.0,175.5 671.6,174.0 671.1,172.6 670.6,171.3 670.1,169.9 669.5,168.5 668.9,167.2" fill="none" stroke="#8250df" stroke-width="1.2"/>
+<text x="680.0" y="172.0" font-size="12" fill="#8250df" text-anchor="start" font-weight="normal">grid rotation g</text>
+<circle cx="620.0" cy="190.0" r="4.0" fill="#cf222e" stroke="none" stroke-width="1"/>
+<text x="612.0" y="208.0" font-size="11" fill="#cf222e" text-anchor="end" font-weight="normal">e3 out of page</text>
+<text x="620.0" y="340.0" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Grid rotation about the up direction</text>
+<text x="430.0" y="360.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal" font-style="italic">Figure 2. The slicing frame (e1, e2, e3). Every point is mapped to (e1·p, e2·p, e3·p) before slicing.</text>
+</svg>

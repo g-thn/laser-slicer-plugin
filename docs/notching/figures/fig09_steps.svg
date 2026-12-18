@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 580" width="900" height="580" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="20.0" y="24.0" font-size="14" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">The complete algorithm</text>
+<rect x="20.0" y="40.0" width="34.0" height="26.0" fill="#eef5ef" stroke="#1a8a4a" stroke-width="1.2"/>
+<text x="37.0" y="58.0" font-size="13" text-anchor="middle" fill="#1a8a4a" font-weight="bold" font-style="normal">1</text>
+<text x="66.0" y="58.0" font-size="13" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Section</text>
+<text x="180.0" y="58.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">Cut the body with every A and B plane; clean each section (0.4 mm opening); split it into areas.</text>
+<rect x="20.0" y="76.0" width="34.0" height="26.0" fill="#eef5ef" stroke="#1a8a4a" stroke-width="1.2"/>
+<text x="37.0" y="94.0" font-size="13" text-anchor="middle" fill="#1a8a4a" font-weight="bold" font-style="normal">2</text>
+<text x="66.0" y="94.0" font-size="13" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Imprint</text>
+<text x="180.0" y="94.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">For each A slice x B slice, the line L where their planes meet.</text>
+<rect x="20.0" y="112.0" width="34.0" height="26.0" fill="#eef5ef" stroke="#1a8a4a" stroke-width="1.2"/>
+<text x="37.0" y="130.0" font-size="13" text-anchor="middle" fill="#1a8a4a" font-weight="bold" font-style="normal">3</text>
+<text x="66.0" y="130.0" font-size="13" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Segments</text>
+<text x="180.0" y="130.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">Along L, the stretches where an A area and a B area both have material (both read the body along L).</text>
+<rect x="20.0" y="148.0" width="34.0" height="26.0" fill="#eef5ef" stroke="#1a8a4a" stroke-width="1.2"/>
+<text x="37.0" y="166.0" font-size="13" text-anchor="middle" fill="#1a8a4a" font-weight="bold" font-style="normal">4</text>
+<text x="66.0" y="166.0" font-size="13" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Middles</text>
+<text x="180.0" y="166.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">Each segment: notch bottom h = its middle; A keeps below h, B above (A notched from the top).</text>
+<rect x="20.0" y="184.0" width="34.0" height="26.0" fill="#eef5ef" stroke="#1a8a4a" stroke-width="1.2"/>
+<text x="37.0" y="202.0" font-size="13" text-anchor="middle" fill="#1a8a4a" font-weight="bold" font-style="normal">5</text>
+<text x="66.0" y="202.0" font-size="13" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Check line</text>
+<text x="180.0" y="202.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">Every A area against every B area on L: one wholly below the other? If not, turn segments over</text>
+<text x="180.0" y="238.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">one at a time, fewest first. If none works: one height H for the whole line.</text>
+<rect x="20.0" y="256.0" width="34.0" height="26.0" fill="#eef5ef" stroke="#1a8a4a" stroke-width="1.2"/>
+<text x="37.0" y="274.0" font-size="13" text-anchor="middle" fill="#1a8a4a" font-weight="bold" font-style="normal">6</text>
+<text x="66.0" y="274.0" font-size="13" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Check order</text>
+<text x="180.0" y="274.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">Parts go in one by one, lowered from above: a part goes in after every part below it on a line.</text>
+<text x="180.0" y="310.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">If those "below" links go round in a circle, the lines that reverse the usual order get one H.</text>
+<rect x="20.0" y="328.0" width="34.0" height="26.0" fill="#eef5ef" stroke="#1a8a4a" stroke-width="1.2"/>
+<text x="37.0" y="346.0" font-size="13" text-anchor="middle" fill="#1a8a4a" font-weight="bold" font-style="normal">7</text>
+<text x="66.0" y="346.0" font-size="13" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Cut</text>
+<text x="180.0" y="346.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">Each notch: width t + clearance - kerf, centred on L, from h to halfway to the next material.</text>
+<text x="180.0" y="382.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">If it would break a part: move h along the segment (both notches move together), else turn it over.</text>
+<rect x="20.0" y="400.0" width="34.0" height="26.0" fill="#eef5ef" stroke="#1a8a4a" stroke-width="1.2"/>
+<text x="37.0" y="418.0" font-size="13" text-anchor="middle" fill="#1a8a4a" font-weight="bold" font-style="normal">8</text>
+<text x="66.0" y="418.0" font-size="13" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Mark</text>
+<text x="180.0" y="418.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">Engrave the partner name just past each notch bottom, on each part.</text>
+<rect x="20.0" y="436.0" width="34.0" height="26.0" fill="#eef5ef" stroke="#1a8a4a" stroke-width="1.2"/>
+<text x="37.0" y="454.0" font-size="13" text-anchor="middle" fill="#1a8a4a" font-weight="bold" font-style="normal">9</text>
+<text x="66.0" y="454.0" font-size="13" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Order</text>
+<text x="180.0" y="454.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">If the usual order (all A, then all B) jams, write the order that works in ASSEMBLY NOTES.</text>
+<rect x="20.0" y="472.0" width="34.0" height="26.0" fill="#eef5ef" stroke="#1a8a4a" stroke-width="1.2"/>
+<text x="37.0" y="490.0" font-size="13" text-anchor="middle" fill="#1a8a4a" font-weight="bold" font-style="normal">10</text>
+<text x="66.0" y="490.0" font-size="13" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Nest + export</text>
+<text x="180.0" y="490.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">Lay the parts on sheets and write the DXF (unchanged).</text>
+<text x="20.0" y="534.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="normal">Steps 1, 2, 4 and the middle notches are the proposed algorithm. 3, 5, 6, 7 (width, overshoot, moving or turning) and 9 fill its gaps.</text>
+</svg>

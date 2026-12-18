@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "laser-slicer",
+  "name": "Laser Slicer",
+  "kind": "plugin",
+  "version": "0.4.0",
+  "licence": "MIT",
+  "min_app_version": "0.50.0",
+  "summary": "Slices a body into interlocking flat parts: DXF sheets for a laser cutter, STL parts for a 3D printer, with a live preview.",
+  "description": "README.md",
+  "category": "tools",
+  "tags": ["laser-cutting", "slicer", "dxf", "stl", "3d-printing", "waffle", "interlocking", "fabrication"],
+  "permissions": ["files:write"],
+  "files": [
+    { "asset": "laser-slicer.zip", "role": "package" },
+    { "path": "docs/cover.png", "role": "image" }
+  ]
+}

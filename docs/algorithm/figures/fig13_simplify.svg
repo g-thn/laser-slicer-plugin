@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ar8250df" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8250df"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M53.64,192.00 L100.91,184.91 L148.18,196.73 L195.45,163.64 L242.73,88.00 L290.00,78.55 L337.27,92.73 L384.55,80.91 L431.82,177.82 L479.09,187.27 L526.36,192.00 " fill="none" fill-opacity="1.0" stroke="#d0d7de" stroke-width="6" fill-rule="evenodd" stroke-linejoin="round"/>
+<path d="M53.64,192.00 L100.91,184.91 L148.18,196.73 L195.45,163.64 L242.73,88.00 L290.00,78.55 L337.27,92.73 L384.55,80.91 L431.82,177.82 L479.09,187.27 L526.36,192.00 " fill="none" fill-opacity="1.0" stroke="#59636e" stroke-width="1.2" fill-rule="evenodd" stroke-linejoin="round"/>
+<circle cx="53.6" cy="192.0" r="3.0" fill="#59636e" stroke="none" stroke-width="1"/>
+<circle cx="100.9" cy="184.9" r="3.0" fill="#59636e" stroke="none" stroke-width="1"/>
+<circle cx="148.2" cy="196.7" r="3.0" fill="#59636e" stroke="none" stroke-width="1"/>
+<circle cx="195.5" cy="163.6" r="3.0" fill="#59636e" stroke="none" stroke-width="1"/>
+<circle cx="242.7" cy="88.0" r="3.0" fill="#59636e" stroke="none" stroke-width="1"/>
+<circle cx="290.0" cy="78.5" r="3.0" fill="#59636e" stroke="none" stroke-width="1"/>
+<circle cx="337.3" cy="92.7" r="3.0" fill="#59636e" stroke="none" stroke-width="1"/>
+<circle cx="384.5" cy="80.9" r="3.0" fill="#59636e" stroke="none" stroke-width="1"/>
+<circle cx="431.8" cy="177.8" r="3.0" fill="#59636e" stroke="none" stroke-width="1"/>
+<circle cx="479.1" cy="187.3" r="3.0" fill="#59636e" stroke="none" stroke-width="1"/>
+<circle cx="526.4" cy="192.0" r="3.0" fill="#59636e" stroke="none" stroke-width="1"/>
+<path d="M53.64,192.00 L148.18,196.73 L242.73,88.00 L290.00,78.55 L384.55,80.91 L431.82,177.82 L526.36,192.00 " fill="none" fill-opacity="1.0" stroke="#1a7f37" stroke-width="2.4" fill-rule="evenodd" stroke-linejoin="round"/>
+<circle cx="53.6" cy="192.0" r="4.5" fill="#1a7f37" stroke="none" stroke-width="1"/>
+<circle cx="148.2" cy="196.7" r="4.5" fill="#1a7f37" stroke="none" stroke-width="1"/>
+<circle cx="242.7" cy="88.0" r="4.5" fill="#1a7f37" stroke="none" stroke-width="1"/>
+<circle cx="290.0" cy="78.5" r="4.5" fill="#1a7f37" stroke="none" stroke-width="1"/>
+<circle cx="384.5" cy="80.9" r="4.5" fill="#1a7f37" stroke="none" stroke-width="1"/>
+<circle cx="431.8" cy="177.8" r="4.5" fill="#1a7f37" stroke="none" stroke-width="1"/>
+<circle cx="526.4" cy="192.0" r="4.5" fill="#1a7f37" stroke="none" stroke-width="1"/>
+<line x1="53.6" y1="192.0" x2="526.4" y2="192.0" stroke="#8250df" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="290.0" y1="78.5" x2="290.0" y2="192.0" stroke="#8250df" stroke-width="1" marker-end="url(#ar8250df)"/>
+<text x="295.0" y="140.0" font-size="12" fill="#8250df" text-anchor="start" font-weight="normal">d_max</text>
+<text x="600.0" y="70.0" font-size="13" fill="#1f2328" text-anchor="start" font-weight="bold">Douglas–Peucker, tolerance ε:</text>
+<text x="600.0" y="96.0" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">1. chord from first to last point</text>
+<text x="600.0" y="116.0" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">2. farthest point: if d_max &gt; ε keep it</text>
+<text x="600.0" y="136.0" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">   and recurse on both halves</text>
+<text x="600.0" y="156.0" font-size="12" fill="#1f2328" text-anchor="start" font-weight="normal">3. else drop everything between</text>
+<text x="600.0" y="190.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="normal">Closed rings: split at the vertex</text>
+<text x="600.0" y="208.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="normal">farthest from vertex 0 first.</text>
+<text x="600.0" y="236.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="normal">ε = 0.02 mm (DXF), 0.05 / 0.2 mm (plates)</text>
+<text x="450.0" y="290.0" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal" font-style="italic">Figure 13. Outline simplification keeps the shape within ε of the original (shown with ε exaggerated).</text>
+</svg>
