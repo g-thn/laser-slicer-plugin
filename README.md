@@ -5,8 +5,6 @@ This plugin was developed using Claude.ai, and tested on few cases with solidcra
 
 # Laser Slicer for SolidCraft
 
-[![CI](https://github.com/g-thn/laser-slicer-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/g-thn/laser-slicer-plugin/actions/workflows/ci.yml)
-
 A SolidCraft plugin that does what Fusion 360's Slicer did. It takes a body from the open
 design, cuts it into flat parts for a laser cutter, lays them out on sheets and writes DXF. It
 can also write each part as an STL, to 3D print it instead. It is one plugin with one dialog.
