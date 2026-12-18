@@ -4,7 +4,7 @@ version = "0.4.0"
 edition = "2024"
 description = "SolidCraft plugin: slices a body into laser-cut DXF parts and 3D-printable STL parts."
 license = "MIT"
-repository = "https://github.com/OWNER/laser-slicer"
+repository = "https://github.com/g-thn/laser-slicer-plugin"
 
 # A crate of its own, not part of any workspace around it.
 [workspace]

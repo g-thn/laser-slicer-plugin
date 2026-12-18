@@ -5,7 +5,7 @@ This plugin was developed using Claude.ai, and tested on few cases with solidcra
 
 # Laser Slicer for SolidCraft
 
-[![CI](https://github.com/g-thn/laser-slicer/actions/workflows/ci.yml/badge.svg)](https://github.com/g-thn/laser-slicer/actions/workflows/ci.yml)
+[![CI](https://github.com/g-thn/laser-slicer-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/g-thn/laser-slicer-plugin/actions/workflows/ci.yml)
 
 A SolidCraft plugin that does what Fusion 360's Slicer did. It takes a body from the open
 design, cuts it into flat parts for a laser cutter, lays them out on sheets and writes DXF. It
@@ -31,7 +31,7 @@ It has three styles:
 In SolidCraft (0.50 or later), open **Preferences › Plugins**, choose **Install from URL…**, paste
 
 ```
-g-thn/laser-slicer
+g-thn/laser-slicer-plugin
 ```
 
 and choose **Review package**. SolidCraft downloads the latest release, checks it against the
@@ -46,7 +46,7 @@ Choose **Install**. **Laser slices** appears in the Model tab at once. When a ne
 released, the plugin's card in Preferences › Plugins offers **Update to x.y.z**.
 
 It is also on the [SolidCraft Workshop](https://workshop.solidcraft.io), where **Open in
-SolidCraft** does the same. You can also download `laser-slicer.zip` from the [latest release](https://github.com/g-thn/laser-slicer/releases/latest)
+SolidCraft** does the same. You can also download `laser-slicer.zip` from the [latest release](https://github.com/g-thn/laser-slicer-plugin/releases/latest)
 and use **Install plugin…** instead.
 
 ## One command does it all

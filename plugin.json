@@ -5,7 +5,7 @@
   "description": "Slices a body into flat parts for a laser cutter (interlocking, radial or stacked), with a live 3D preview. Run writes DXF sheets and, if asked, one STL per part for 3D printing.",
   "min_host_version": "0.50.0",
   "updates": {
-    "github": "OWNER/laser-slicer"
+    "github": "g-thn/laser-slicer-plugin"
   },
   "capabilities": [
     "commands@0.2"
